@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Only Slider</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slider {
+  width: 800px;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+}
+
+input {
+  display: none;
+}
+
+.slides {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  animation: autoplay 9s infinite;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.arrows label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  color: white;
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+@keyframes autoplay {
+  0%   { transform: translateX(0); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="slider">
+
+  <input type="radio" name="slide" id="slide1" checked>
+  <input type="radio" name="slide" id="slide2">
+  <input type="radio" name="slide" id="slide3">
+
+  <div class="slides">
+    <img src="https://picsum.photos/id/1015/800/400">
+    <img src="https://picsum.photos/id/1016/800/400">
+    <img src="https://picsum.photos/id/1018/800/400">
+  </div>
+
+  <div class="arrows">
+    <label for="slide3" class="prev">❮</label>
+    <label for="slide2" class="next">❯</label>
+
+    <label for="slide1" class="prev"></label>
+    <label for="slide3" class="next"></label>
+
+    <label for="slide2" class="prev"></label>
+    <label for="slide1" class="next"></label>
+  </div>
+
+</div>
+
+</body>
+</html>
